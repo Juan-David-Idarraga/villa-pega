@@ -1,12 +1,12 @@
 # Villa Pega
 
-Un pueblo en 3D que se recorre con tu propio personaje. Quince robots viven en casitas con techo propio y hacen tareas de verdad. Todo ocurre en el navegador: las fotos, los documentos y las finanzas no se suben a ningún servidor.
+Un pueblo en 3D que se recorre con tu propio personaje. Diecisiete robots viven en casitas con techo propio y hacen tareas de verdad. Todo ocurre en el navegador: las fotos, los documentos y las finanzas no se suben a ningún servidor.
 
 | Barrio | Robots |
 | --- | --- |
 | **Creativo** | **Pixel** quita fondos y entrega PNG · **Telón** pone fondos, escenas y formatos · **Lupa** lee texto de fotos y PDF |
-| **Trabajo** | **Tasa** calcula cuánto cobrar · **Migas** divide un proyecto en tareas y horas · **Chispa** propone proyectos y mejoras |
-| **Carrera** | **Birrete** escribe el currículum a partir de cada oferta · **Miss Byte** entrevista en inglés por voz, transcribe y corrige · **Rama** cuida los repositorios de GitHub |
+| **Trabajo** | **Tasa** calcula cuánto cobrar · **Migas** divide un proyecto en tareas y horas · **Chispa** propone proyectos y mejoras · **Pancha** encuentra negocios de una zona, sugiere qué ofrecerles y prepara un mensaje para cada uno |
+| **Carrera** | **Birrete** escribe el currículum a partir de cada oferta · **Miss Byte** entrevista en inglés por voz, transcribe y corrige · **Rama** cuida los repositorios de GitHub · **Catalejo** reúne ofertas de tecnología y las ordena según el perfil |
 | **Vida diaria** | **Tilín** lleva la pizarra · **Chaucha** ordena gastos y ahorro · **Gotera** vigila suscripciones · **Cuota** proyecta la tarjeta de crédito |
 | **Isla de Visitas** | **Timbal** recibe a los clientes · **Pudú** guía por los proyectos |
 
@@ -56,7 +56,11 @@ js/datos.js      memoria local y respaldo
 
 ## Privacidad
 
-Dos funciones usan servicios externos, y solo si las activas: el dictado del navegador en Miss Byte y la revisión completa con [LanguageTool](https://languagetool.org).
+Algunas funciones consultan servicios externos, y solo cuando las usas:
+
+- Miss Byte: el dictado del navegador y la revisión completa con [LanguageTool](https://languagetool.org).
+- Catalejo: avisos públicos de [Get on Board](https://www.getonbrd.com), [Jobicy](https://jobicy.com), [Remotive](https://remotive.com) y [We Work Remotely](https://weworkremotely.com). Cada oferta enlaza al aviso original.
+- Pancha: datos de [OpenStreetMap](https://www.openstreetmap.org/copyright), leídos con Overpass. Solo se envía la zona. No junta correos ni teléfonos, y no manda mensajes: cada uno lo revisa y lo envía la persona, con un tope de ocho al día.
 
 Los datos quedan en `localStorage`. La clave opcional de GitHub se mantiene solo en memoria y se borra al cerrar la pestaña.
 

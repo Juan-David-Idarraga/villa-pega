@@ -17,6 +17,8 @@ export const EQUIPO = {
   timbal: { nombre: 'Timbal', oficio: 'Recepción', color: '#d95d4b', hondo: '#96301f', tenue: '#fde4df', saluda: ['¡Bienvenido a Villa Pega!', '¿Traes un proyecto en la maleta?', 'Deja que yo anote. Tú cuéntame.'] },
   pudu: { nombre: 'Pudú', oficio: 'Guía del pueblo', color: '#8a9a4b', hondo: '#55632a', tenue: '#eef2d8', saluda: ['¿Te llevo a ver los proyectos?', 'Soy chico, pero conozco todos los senderos.', 'Sígueme, o piérdete un rato. Las dos sirven.'] },
   tasa: { nombre: 'Tasa', oficio: 'Cotizaciones', color: '#42a5a8', hondo: '#1c6d70', tenue: '#d8f1f0', saluda: ['Tu tiempo vale. ¿Sacamos la cuenta?', 'Nunca regales la última hora.', 'Primero el alcance, después el precio.'] },
+  pancha: { nombre: 'Pancha', oficio: 'Clientes de barrio', color: '#b565b0', hondo: '#76306f', tenue: '#f7e3f5', saluda: ['¡Caserito! ¿A quién visitamos hoy?', 'Yo conozco a todo el barrio.', 'Primero se saluda, después se vende.'] },
+  catalejo: { nombre: 'Catalejo', oficio: 'Ofertas de trabajo', color: '#4b6fa8', hondo: '#274069', tenue: '#e0e9f6', saluda: ['¡Pega a la vista!', 'Déjame mirar el horizonte.', 'El que madruga, postula primero.'] },
   tilin: { nombre: 'Tilín', oficio: 'Secretaría', color: '#5b93dc', hondo: '#2a5c9f', tenue: '#dfebfc', saluda: ['Tengo la pizarra al día.', '¡Tilín! ¿Qué hacemos hoy?', 'De a una cosa, siempre de a una.'] },
 };
 
@@ -70,6 +72,17 @@ const MODELOS = {
   chispa(c) { // ampolleta con delantal de inventora
     const cu = new Lote().pon(caja(0.7, 0.7, 0.5, 0.18), c.color, [0, 0.68, 0]).pon(caja(0.44, 0.34, 0.06, 0.05), '#fffaf0', [0, 0.6, 0.25]).pon(cil(0.035, 0.035, 0.3, 8), '#e4604e', [-0.1, 0.78, 0.29]).pon(cil(0.035, 0.035, 0.26, 8), '#5b93dc', [0.02, 0.77, 0.29]).pon(cil(0.24, 0.3, 0.16, 18), '#8d9aa5', [0, 1.02, 0]);
     const ca = new Lote().pon(esf(0.5, 26), '#ffe88f', [0, 0.46, 0], [0, 0, 0], [1.02, 0.98, 0.96]).pon(cil(0.27, 0.3, 0.14, 20), '#6f7b86', [0, 0.03, 0]).pon(aro(0.29, 0.03), '#a7b2bb', [0, 0.05, 0], [Math.PI / 2, 0, 0]).pon(esf(0.09, 10), '#fffef2', [-0.24, 0.76, 0.3]); for (let i = 0; i < 5; i++) { const a = 0.5 + i * 0.535; ca.pon(caja(0.2, 0.06, 0.06, 0.03), '#ffb52e', [Math.cos(a) * 0.72, 0.5 + Math.sin(a) * 0.72, 0], [0, 0, a]); } return { cu, ca, alto: 1.06, fondo: '#fff3bd', cara: [0.64, 0.42, 0.44, 0.45, 0.13] };
+  },
+  pancha(c) { // casera de feria con pañuelo, delantal y canasto
+    const cu = new Lote().pon(esf(0.47, 24), c.color, [0, 0.66, 0], [0, 0, 0], [1.02, 0.98, 0.9]).pon(caja(0.52, 0.46, 0.08, 0.06), '#fffaf0', [0, 0.6, 0.38], [-0.08, 0, 0]).pon(caja(0.3, 0.16, 0.05, 0.03), '#ffd7f2', [0, 0.52, 0.44]).pon(aro(0.27, 0.05), '#fffaf0', [0, 0.99, 0.02], [Math.PI / 2, 0, 0]);
+    cu.pon(cil(0.25, 0.18, 0.2, 14), '#c98f52', [0.62, 0.5, 0.16]).pon(aro(0.21, 0.022, Math.PI), '#a9703a', [0.62, 0.6, 0.16]); [['#e4604e', 0.54, 0.1], ['#ffb84d', 0.7, 0.12], ['#8ccc6d', 0.61, 0.27]].forEach(([k, x, z]) => cu.pon(esf(0.095, 10), k, [x, 0.62, z]));
+    const ca = new Lote().pon(esf(0.47, 26), '#ffe6d3', [0, 0.38, 0], [0, 0, 0], [1.04, 0.92, 0.94]).pon(esf(0.5, 26), c.color, [0, 0.5, -0.09], [-0.22, 0, 0], [1.03, 0.86, 0.94]).pon(esf(0.13, 12), c.hondo, [0, 0.2, -0.5]).pon(cono(0.13, 0.26, 8), c.hondo, [-0.11, 0.06, -0.52], [Math.PI, 0, 0.4]).pon(cono(0.13, 0.26, 8), c.hondo, [0.11, 0.06, -0.52], [Math.PI, 0, -0.4]);
+    for (const [x, y, z] of [[-0.24, 0.83, 0.16], [0.02, 0.92, 0.06], [0.27, 0.82, 0.14], [-0.4, 0.66, -0.02], [0.41, 0.64, -0.04]]) ca.pon(esf(0.045, 8), '#fffaf0', [x, y, z]); for (const s of [-1, 1]) ca.pon(aro(0.06, 0.02), '#ffd766', [s * 0.48, 0.2, 0.08], [0, 0.4 * s, 0]); return { cu, ca, alto: 1.03, fondo: '#fff3e8', cara: [0.62, 0.4, 0.33, 0.43, 0.13] };
+  },
+  catalejo(c) { // vigía de faro con gorra y catalejo de bronce
+    const cu = new Lote().pon(caja(0.7, 0.76, 0.5, 0.18), c.hondo, [0, 0.7, 0]).pon(caja(0.26, 0.4, 0.05, 0.03), '#fffaf0', [0, 0.86, 0.24]).pon(caja(0.26, 0.07, 0.06, 0.02), '#5b93dc', [0, 0.82, 0.245]).pon(caja(0.26, 0.07, 0.06, 0.02), '#5b93dc', [0, 0.96, 0.245]); for (const x of [-0.2, 0.2]) for (let i = 0; i < 3; i++) cu.pon(esf(0.04, 8), '#ffd766', [x, 0.5 + i * 0.15, 0.255]);
+    cu.pon(cil(0.075, 0.075, 0.3, 14), '#c98d16', [0.5, 0.66, 0.24], [0.9, 0, -0.35]).pon(cil(0.1, 0.1, 0.22, 14), '#f2b92f', [0.57, 0.8, 0.43], [0.9, 0, -0.35]).pon(cil(0.12, 0.12, 0.05, 14), '#c98d16', [0.61, 0.87, 0.52], [0.9, 0, -0.35]);
+    const ca = new Lote().pon(caja(0.88, 0.76, 0.7, 0.3), '#e6eef8', [0, 0.38, 0]).pon(cil(0.47, 0.42, 0.16, 26), '#fffaf0', [0, 0.86, -0.02], [-0.06, 0, 0]).pon(cil(0.4, 0.4, 0.14, 26), c.hondo, [0, 0.74, 0]).pon(caja(0.6, 0.045, 0.3, 0.02), '#26232a', [0, 0.69, 0.4], [0.2, 0, 0]).pon(aro(0.075, 0.022), '#ffd766', [0, 0.76, 0.41]).pon(esf(0.05, 8), '#ffd766', [0, 0.76, 0.42]).pon(esf(0.07, 8), '#fffaf0', [-0.26, 0.24, 0.35], [0, 0, 0], [1.4, 0.7, 0.4]).pon(esf(0.07, 8), '#fffaf0', [0.26, 0.24, 0.35], [0, 0, 0], [1.4, 0.7, 0.4]); return { cu, ca, alto: 1.08, fondo: '#f2f7fd', cara: [0.66, 0.44, 0.35, 0.36, 0.05] };
   },
   telon(c) { // rodillo de pintura con delantal manchado
     const cu = new Lote().pon(caja(0.74, 0.74, 0.5, 0.18), '#fff4ea', [0, 0.68, 0]).pon(caja(0.6, 0.52, 0.06, 0.05), c.color, [0, 0.62, 0.25]);

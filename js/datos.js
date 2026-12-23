@@ -5,7 +5,7 @@ const VACIO = {
   github: { usuario: '', repos: [], revisado: null },
   ahorro: { ingreso: 0, gastos: [], metas: [], movimientos: [] },
   tarifa: {}, ajustes: { hora: 'real' }, dolar: 950,
-  suscripciones: [], tarjetas: [], curriculum: null, ingles: { sesiones: [] }, visita: null, rutina: [], ideas: [], wilson: { mimos: 0 }, ultimoDia: '',
+  suscripciones: [], tarjetas: [], curriculum: null, ingles: { sesiones: [] }, visita: null, rutina: [], ideas: [], wilson: { mimos: 0 }, ultimoDia: '', postulaciones: [], descartadas: [], clientes: [], contactos: {}, zona: null,
 };
 let datos = structuredClone(VACIO);
 try { const g = JSON.parse(localStorage.getItem(CLAVE)); if (g) datos = { ...datos, ...g, ahorro: { ...datos.ahorro, ...g.ahorro }, github: { ...datos.github, ...g.github } }; } catch { /* sin almacenamiento */ }

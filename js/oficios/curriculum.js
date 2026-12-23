@@ -82,7 +82,7 @@ export async function pdf(lineas, titulo) {
 const vista = (L) => { let o = '', ul = false; for (const l of L) { if (ul && l.tipo !== 'punto') { o += '</ul>'; ul = false; } if (l.tipo === 'nombre') o += `<h4>${h(l.t)}</h4>`; else if (l.tipo === 'contacto') o += `<p class="c">${h(l.t)}</p>`; else if (l.tipo === 'seccion') o += `<h5>${h(l.t)}</h5>`; else if (l.tipo === 'fila') o += `<p class="f">${l.i ? `<i>${h(l.t)}</i>` : `<b>${h(l.t)}</b>`}<span>${h(l.d ?? '')}</span></p>`; else if (l.tipo === 'punto') { if (!ul) { o += '<ul>'; ul = true; } o += `<li>${h(l.t)}</li>`; } else o += `<p>${l.k ? `<b>${h(l.k)}:</b> ` : ''}${h(l.t)}</p>`; } return o + (ul ? '</ul>' : ''); };
 
 export default {
-  abrir(raiz, robot) {
+  abrir(raiz, robot, extra) {
     const inicial = robot.dueno && !leer().curriculum ? PERFIL : VACIO, P = () => leer().curriculum ?? inicial; let paso = 'oferta', lang = 'es', of = '', an = null, op = {};
     raiz.innerHTML = `<div class="grupo"><button type="button" data-p="oferta">Para una oferta</button><button type="button" data-p="perfil">Mis datos</button></div><div id="v-c"></div>`; const $ = (s) => raiz.querySelector(s), C = $('#v-c');
     const guarda = (f) => guardar((d) => { d.curriculum ??= structuredClone(inicial); d.curriculum.aprendiendo ??= []; f(d.curriculum); });
@@ -128,6 +128,6 @@ export default {
       if (b.id === 'v-pdf') { try { b.disabled = true; const r = await pdf(cv(), base); entregar(base + '.pdf', r.blob); bajar(base + '.pdf', r.blob); robot.entregar(); $('#v-n').textContent = r.paginas > 1 ? `Quedó en ${r.paginas} páginas. El formato Harvard suele usar una: quita un proyecto en "Elegir qué proyectos incluir".` : 'Quedó en una página, como pide el formato Harvard. Léelo completo antes de enviarlo.'; } catch (x) { robot.decir(x.message); } b.disabled = false; }
       if (b.id === 'v-doc') { const f = docx(cv()); entregar(base + '.docx', f); bajar(base + '.docx', f); robot.entregar(); } if (b.id === 'v-t') robot.decir(crearTarea(`Postular a ${an.cargo || 'la oferta'}${an.empresa ? ` en ${an.empresa}` : ''}`, { proyecto: 'Postulaciones' }) ? 'Quedó en la pizarra.' : 'Ya estaba anotado.');
     };
-    pintar(); return {};
+    pintar(); if (extra?.oferta) { of = extra.oferta; $('#v-o').value = of; setTimeout(() => $('#v-a')?.click(), 60); } return {};
   },
 };

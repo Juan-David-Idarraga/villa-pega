@@ -20,16 +20,18 @@ import tareas, { orden, saludo, vigilar } from './oficios/tareas.js';
 import recepcion from './oficios/recepcion.js';
 import guia from './oficios/guia.js';
 import ideas from './oficios/ideas.js';
+import ofertas from './oficios/ofertas.js';
+import clientes from './oficios/clientes.js';
 import { abrirDia, resumenCorto } from './oficios/dia.js';
 import { dicho, deCafe, maullido } from './frases.js';
 
-const OFICIOS = { pixel: foto, telon: fondo, lupa: texto, tasa: tarifa, migas: proyecto, tilin: tareas, birrete: curriculum, byte: ingles, rama: github, chaucha: ahorro, gotera: suscripciones, cuota: tarjeta, chispa: ideas, timbal: recepcion, pudu: guia };
-const CORTO = { pixel: 'Quitar fondo', telon: 'Poner fondo', lupa: 'Leer texto', tasa: 'Cuánto cobrar', migas: 'Horas y tareas', tilin: 'Pizarra', birrete: 'Currículum', byte: 'Inglés', rama: 'GitHub', chaucha: 'Gastos y ahorro', gotera: 'Suscripciones', cuota: 'Tarjeta', chispa: 'Ideas nuevas', timbal: 'Tu proyecto', pudu: 'Ver trabajos' };
+const OFICIOS = { pixel: foto, telon: fondo, lupa: texto, tasa: tarifa, migas: proyecto, tilin: tareas, birrete: curriculum, byte: ingles, rama: github, chaucha: ahorro, gotera: suscripciones, cuota: tarjeta, chispa: ideas, pancha: clientes, catalejo: ofertas, timbal: recepcion, pudu: guia };
+const CORTO = { pixel: 'Quitar fondo', telon: 'Poner fondo', lupa: 'Leer texto', tasa: 'Cuánto cobrar', migas: 'Horas y tareas', tilin: 'Pizarra', birrete: 'Currículum', byte: 'Inglés', rama: 'GitHub', chaucha: 'Gastos y ahorro', gotera: 'Suscripciones', cuota: 'Tarjeta', chispa: 'Ideas nuevas', pancha: 'Clientes', catalejo: 'Ofertas', timbal: 'Tu proyecto', pudu: 'Ver trabajos' };
 const VACANTES = [
-  ['Catalejo', 'Ofertas de trabajo', 'Busca avisos nuevos en Get on Board y otras fuentes que lo permiten, y los ordena según tu perfil.'],
-  ['Pancha', 'Clientes y propuestas', 'Sigue cada postulación: enviada, respondida o ganada. Avisa cuándo insistir.'],
   ['Tictac', 'Horas reales', 'Mide cuánto toma cada proyecto y le enseña a Migas a estimar mejor.'],
   ['Cobrín', 'Cobranza', 'Recuerda quién te debe y prepara un mensaje amable para cobrar.'],
+  ['Firma', 'Acuerdos simples', 'Deja por escrito el alcance, las entregas, los pagos y qué pasa si piden algo más.'],
+  ['Postal', 'Llevar tu pueblo contigo', 'Pasa tus datos entre el computador y el teléfono sin crear una cuenta.'],
 ];
 const $ = (s) => document.querySelector(s), panel = $('#panel'), cuerpo = $('#p-cuerpo'), voz = $('#p-voz');
 let mundo, yo = { rol: 'abierto', puede: true }, simula = false, modo = 'seguir', abierto = null, sesion = null, caras = {}, foco, cerca = null;
