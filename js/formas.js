@@ -22,6 +22,12 @@ export class Lote {
     const n = g.attributes.position.count, c = new Float32Array(n * 3); col.set(color); for (let i = 0; i < n; i++) c.set([col.r, col.g, col.b], i * 3);
     g.setAttribute('color', new THREE.BufferAttribute(c, 3)); this.partes.push(g); return this;
   }
+  // Agrega una geometría que ya trae sus propios colores.
+  crudo(g) { this.partes.push(g); return this; }
   malla({ sombra = true, material = MATE } = {}) { const m = new THREE.Mesh(mergeGeometries(this.partes), material); m.castShadow = sombra; m.receiveShadow = true; this.partes = []; return m; }
 }
 export function textura(w, h, dibujar) { const c = document.createElement('canvas'); c.width = w; c.height = h; const x = c.getContext('2d'); dibujar(x, w, h); const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 4; t.redibujar = (f) => { x.clearRect(0, 0, w, h); (f ?? dibujar)(x, w, h); t.needsUpdate = true; }; return t; }
+
+// Triángulos sueltos con color propio: sirve para techos y calles hechas a medida.
+export class Tejido { constructor() { this.p = []; this.c = []; } tri(a, b, c, color) { const k = new THREE.Color(color); this.p.push(...a, ...b, ...c); for (let i = 0; i < 3; i++) this.c.push(k.r, k.g, k.b); return this; } cara(a, b, c, d, color) { return this.tri(a, b, c, color).tri(a, c, d, color); }
+  geo() { const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(this.p, 3)); g.setAttribute('color', new THREE.Float32BufferAttribute(this.c, 3)); g.computeVertexNormals(); return g; } }

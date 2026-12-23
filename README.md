@@ -1,16 +1,18 @@
 # Villa Pega
 
-Un pueblo-oficina en 3D que se recorre con tu propio personaje. Catorce robots hacen tareas de verdad y todo ocurre en el navegador: las fotos, los documentos y las finanzas no se suben a ningún servidor.
+Un pueblo en 3D que se recorre con tu propio personaje. Quince robots viven en casitas con techo propio y hacen tareas de verdad. Todo ocurre en el navegador: las fotos, los documentos y las finanzas no se suben a ningún servidor.
 
 | Barrio | Robots |
 | --- | --- |
 | **Creativo** | **Pixel** quita fondos y entrega PNG · **Telón** pone fondos, escenas y formatos · **Lupa** lee texto de fotos y PDF |
-| **Trabajo** | **Tasa** calcula cuánto cobrar · **Migas** divide un proyecto en tareas y horas · **Tilín** lleva la pizarra |
-| **Carrera** | **Birrete** adapta el currículum a cada oferta, en formato Harvard · **Miss Byte** practica entrevistas en inglés · **Rama** cuida los repositorios de GitHub |
-| **Vida diaria** | **Chaucha** ordena gastos y ahorro · **Gotera** vigila suscripciones · **Cuota** proyecta la tarjeta de crédito |
+| **Trabajo** | **Tasa** calcula cuánto cobrar · **Migas** divide un proyecto en tareas y horas · **Chispa** propone proyectos y mejoras |
+| **Carrera** | **Birrete** escribe el currículum a partir de cada oferta · **Miss Byte** entrevista en inglés por voz, transcribe y corrige · **Rama** cuida los repositorios de GitHub |
+| **Vida diaria** | **Tilín** lleva la pizarra · **Chaucha** ordena gastos y ahorro · **Gotera** vigila suscripciones · **Cuota** proyecta la tarjeta de crédito |
 | **Isla de Visitas** | **Timbal** recibe a los clientes · **Pudú** guía por los proyectos |
 
-Se camina con WASD, las flechas, un clic en el suelo o la palanca en teléfonos. Con E se habla con el vecino más cercano.
+En la plaza están el tablón del día, la pizarra, el café, la chiva que lleva a cada barrio y Wilson, el gato bicolor que manda aquí. Desde el muelle sale un barco al Islote del Teléfono.
+
+Se camina con WASD, las flechas, un clic en el suelo o la palanca en teléfonos. Con E se habla con quien esté más cerca.
 
 ## Pasaportes
 
@@ -20,7 +22,7 @@ Quien visita llega a la isla. Para cruzar el puente pide un pasaporte, y el due�
 2. Pega la parte pública en `llavePublica`, dentro de `js/config.js`.
 3. Cuando llegue una solicitud, pégala en la Aduana, elige la vigencia y envía el enlace.
 
-Es una puerta de cortesía: controla quién usa el pueblo, pero no protege secretos, porque el código del sitio es público. No hay datos personales del dueño en el repositorio.
+Es una puerta de cortesía: controla quién usa el pueblo, pero no protege secretos, porque el código del sitio es público. En el repositorio solo hay información profesional que ya es pública.
 
 ## Cómo abrirlo
 
@@ -41,7 +43,10 @@ npx serve .
 
 ```
 js/mundo.js      mapa, cámara, luz y rutinas
+js/casas.js      planta, techo y adorno de cada casita
 js/robots.js     cuerpo, cara y animación de cada robot
+js/gato.js       Wilson
+js/frases.js     dichos de Chile y Colombia
 js/app.js        paneles, objetos, aduana y conversaciones
 js/config.js     contacto y llave pública
 js/pasaporte.js  firma y revisión de pasaportes
@@ -50,6 +55,8 @@ js/datos.js      memoria local y respaldo
 ```
 
 ## Privacidad
+
+Dos funciones usan servicios externos, y solo si las activas: el dictado del navegador en Miss Byte y la revisión completa con [LanguageTool](https://languagetool.org).
 
 Los datos quedan en `localStorage`. La clave opcional de GitHub se mantiene solo en memoria y se borra al cerrar la pestaña.
 

@@ -27,7 +27,7 @@ export default {
     $('#k-f').onsubmit = (e) => { e.preventDefault(); const v = Object.fromEntries(new FormData(e.target)); guardar((d) => d.tareas.unshift({ id: id(), texto: v.t.trim(), proyecto: v.p.trim(), fecha: v.d, hecha: false, creada: Date.now() })); e.target.reset(); e.target.t.focus(); robot.decir('Clavada en la pizarra.'); };
     $('#k-b').onclick = () => { if (reloj.fin) { reloj.fin = 0; robot.trabajar(false); robot.decir('Paramos. Buen intento igual.'); } else { reloj.fin = Date.now() + 15e5; reloj.tarea = leer().tareas.find((t) => t.id === sel)?.texto ?? ''; robot.trabajar(true); robot.decir('Yo trabajo contigo. Teléfono lejos.'); } tic(); };
     raiz.onclick = (e) => { const b = e.target.closest('button'); if (!b) return; if (b.dataset.foco) { sel = sel === b.dataset.foco ? null : b.dataset.foco; pintar(); tic(); } if (b.dataset.x) guardar((d) => { d.tareas = d.tareas.filter((t) => t.id !== b.dataset.x); }); if (b.dataset.no) guardar((d) => { d.tareas.find((t) => t.id === b.dataset.no).hecha = false; }); };
-    raiz.onchange = (e) => { const k = e.target.dataset.ok; if (!k) return; guardar((d) => { d.tareas.find((t) => t.id === k).hecha = true; }); robot.celebrar(); robot.decir(['¡Una menos!', '¡Eso!', 'Así se hace.'][Math.floor(Math.random() * 3)]); };
+    raiz.onchange = (e) => { const k = e.target.dataset.ok; if (!k) return; guardar((d) => { const t = d.tareas.find((x) => x.id === k); t.hecha = true; t.fin = Date.now(); }); robot.celebrar(); robot.decir(['¡Una menos!', '¡Eso!', 'Así se hace.'][Math.floor(Math.random() * 3)]); };
     const quitar = alCambiar(pintar), t = setInterval(tic, 500); pintar(); tic();
     return { cerrar: () => { quitar(); clearInterval(t); } };
   },
