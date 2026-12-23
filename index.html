@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Villa Pega</title>
+<meta name="description" content="Un pueblo-oficina en 3D donde seis robots hacen tareas reales: recortan fotos, leen documentos, ordenan finanzas, cotizan y cuidan proyectos.">
+<meta name="theme-color" content="#a9e0e4">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect x='4' y='8' width='24' height='18' rx='7' fill='%23f27d68'/><circle cx='12' cy='17' r='2.6' fill='%23fff'/><circle cx='20' cy='17' r='2.6' fill='%23fff'/><path d='M16 8V4' stroke='%234a3b32' stroke-width='2.5' stroke-linecap='round'/></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Grandstander:wght@600;800&family=Nunito:wght@500;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="estilos.css">
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.187.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.187.0/examples/jsm/"}}</script>
+</head>
+<body>
+<div id="mapa" aria-hidden="true"></div>
+<div id="flotantes"></div>
+<header>
+  <h1>Villa Pega</h1>
+  <p id="estado"></p>
+</header>
+<nav id="botones" aria-label="Pueblo">
+  <button type="button" id="b-mapa" class="oculto">Ver todo</button>
+  <button type="button" id="b-hora" aria-label="Cambiar la hora del día">Hora real</button>
+  <button type="button" id="b-radio" aria-pressed="false">Radio</button>
+</nav>
+<nav id="equipo" aria-label="Robots"></nav>
+<aside id="panel" aria-labelledby="p-nombre" tabindex="-1" hidden>
+  <div id="p-cab"><img id="p-cara" alt="" width="84" height="84"><div><h2 id="p-nombre"></h2><p id="p-oficio"></p></div><button type="button" id="p-cerrar" aria-label="Cerrar">×</button></div>
+  <p id="p-voz" aria-live="polite"></p>
+  <div id="p-cuerpo"></div>
+</aside>
+<div id="carga"><b>Villa Pega</b><span>Abriendo las oficinas…</span></div>
+<script type="module" src="js/app.js"></script>
+</body>
+</html>
