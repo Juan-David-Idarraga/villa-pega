@@ -4,7 +4,8 @@ const VACIO = {
   tareas: [], entregadas: 0, riegos: 0,
   github: { usuario: '', repos: [], revisado: null },
   ahorro: { ingreso: 0, gastos: [], metas: [], movimientos: [] },
-  tarifa: {}, ajustes: { hora: 'real' },
+  tarifa: {}, ajustes: { hora: 'real' }, dolar: 950,
+  suscripciones: [], tarjetas: [], curriculum: null, ingles: { sesiones: [] }, visita: null,
 };
 let datos = structuredClone(VACIO);
 try { const g = JSON.parse(localStorage.getItem(CLAVE)); if (g) datos = { ...datos, ...g, ahorro: { ...datos.ahorro, ...g.ahorro }, github: { ...datos.github, ...g.github } }; } catch { /* sin almacenamiento */ }
@@ -47,6 +48,8 @@ export async function bajar(nombre, blob) {
 }
 
 // --- Utilidades de interfaz compartidas ---
+// Lo último que recortó Pixel queda en la mesa para que Telón le ponga fondo.
+export const mesa = { recorte: null, nombre: '' };
 export const pesos = (n) => (n < 0 ? '-$' : '$') + Math.abs(Math.round(n)).toLocaleString('es-CL');
 export const h = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
 export const numero = (v) => Number(String(v).replace(/[^\d-]/g, '')) || 0;

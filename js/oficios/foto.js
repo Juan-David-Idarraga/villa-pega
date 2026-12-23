@@ -1,4 +1,4 @@
-import { entregar, bajar, h } from '../datos.js';
+import { entregar, bajar, h, mesa } from '../datos.js';
 
 const L = 320; let obrero, cuenta = 0; const espera = new Map();
 function cortar(pixeles) {
@@ -26,7 +26,7 @@ function afinar(gris, p, w, alto) {
   const A = caja(a, w, alto, r), B = caja(b, w, alto, r);
   return p.map((_, i) => { const v = Math.min(1, Math.max(0, (A[i] * gris[i] + B[i] - 0.14) / 0.72)); return v * v * (3 - 2 * v); });
 }
-const lienzo = (w, alto) => { const c = document.createElement('canvas'); c.width = w; c.height = alto; return c; };
+export const lienzo = (w, alto) => { const c = document.createElement('canvas'); c.width = w; c.height = alto; return c; };
 
 export async function recortar(archivo) {
   const bmp = await createImageBitmap(archivo, { imageOrientation: 'from-image' }).catch(() => { throw new Error('No pude abrir esa imagen. Prueba con JPG, PNG o WebP.'); });
@@ -45,49 +45,38 @@ export async function recortar(archivo) {
   const mascara = lienzo(w, alto), x = mascara.getContext('2d'); x.imageSmoothingQuality = 'high'; x.drawImage(media, 0, 0, w, alto);
   return { foto, mascara };
 }
-function silueta({ foto, mascara }) { const c = lienzo(foto.width, foto.height), x = c.getContext('2d'); x.drawImage(foto, 0, 0); x.globalCompositeOperation = 'destination-in'; x.drawImage(mascara, 0, 0); return c; }
-function limites(c) {
+export function silueta({ foto, mascara }) { const c = lienzo(foto.width, foto.height), x = c.getContext('2d'); x.drawImage(foto, 0, 0); x.globalCompositeOperation = 'destination-in'; x.drawImage(mascara, 0, 0); return c; }
+export function limites(c) {
   const k = Math.min(1, 300 / Math.max(c.width, c.height)), w = Math.ceil(c.width * k), alto = Math.ceil(c.height * k), m = lienzo(w, alto), x = m.getContext('2d'); x.drawImage(c, 0, 0, w, alto);
   const d = x.getImageData(0, 0, w, alto).data; let a = w, b = alto, e = 0, f = 0;
   for (let i = 3; i < d.length; i += 4) if (d[i] > 40) { const px = ((i - 3) / 4) % w, py = Math.floor((i - 3) / 4 / w); if (px < a) a = px; if (px > e) e = px; if (py < b) b = py; if (py > f) f = py; }
   return e < a ? null : { x: a / k, y: b / k, w: (e - a + 1) / k, h: (f - b + 1) / k };
 }
-export function componer(pieza, { modo, fondo, sombra }) {
-  const s = silueta(pieza); if (modo === 'recorte') return s;
-  const T = 1200, c = lienzo(T, T), x = c.getContext('2d'), l = limites(s);
-  x.fillStyle = fondo === 'negro' ? '#000' : '#fff'; x.fillRect(0, 0, T, T); if (!l) return c;
-  const k = Math.min((T * 0.78) / l.w, (T * 0.78) / l.h), w = l.w * k, alto = l.h * k, px = (T - w) / 2, py = (T - alto) / 2 - (sombra ? T * 0.015 : 0);
-  if (sombra && fondo === 'blanco') { x.save(); x.translate(T / 2, py + alto - T * 0.004); x.scale(1, 0.09); const g = x.createRadialGradient(0, 0, w * 0.08, 0, 0, w * 0.56); g.addColorStop(0, 'rgba(0,0,0,.38)'); g.addColorStop(0.6, 'rgba(0,0,0,.13)'); g.addColorStop(1, 'rgba(0,0,0,0)'); x.fillStyle = g; x.fillRect(-T, -T * 6, T * 2, T * 12); x.restore(); }
-  x.imageSmoothingQuality = 'high'; x.drawImage(s, l.x, l.y, l.w, l.h, px, py, w, alto); return c;
-}
-const aPng = (c) => new Promise((si) => c.toBlob(si, 'image/png'));
+export const aPng = (c) => new Promise((si) => c.toBlob(si, 'image/png'));
 
 export default {
   abrir(raiz, robot) {
-    let piezas = [], actual = 0, op = { modo: 'recorte', fondo: 'blanco', sombra: true }, pincel = null, ocupado = false, vista;
+    let piezas = [], actual = 0, pincel = null, ocupado = false, vista;
     raiz.innerHTML = `
       <label class="soltar"><input type="file" accept="image/*" multiple><b>Pásame tus fotos</b><span>Arrástralas, pégalas o toca aquí</span></label>
       <div class="oculto" id="f-trabajo">
-        <div class="grupo" role="group" aria-label="Tipo de entrega"><button data-modo="recorte" type="button">Sin fondo</button><button data-modo="blanco" type="button">Producto en blanco</button><button data-modo="negro" type="button">Producto en negro</button></div>
         <div class="visor"><canvas></canvas><p></p></div>
         <div class="tira"></div>
-        <label class="marca" id="f-sombra"><input type="checkbox" checked> Sombra suave bajo el producto</label>
         <div class="fila" id="f-pincel"><span>Retocar:</span><button data-pincel="borrar" type="button">Borrar</button><button data-pincel="recuperar" type="button">Recuperar</button><input type="range" min="8" max="120" value="36" aria-label="Tamaño del pincel"></div>
-        <div class="fila fin"><button class="principal" id="f-bajar" type="button">Bajar PNG</button><button id="f-todas" type="button">Bajar todas</button></div>
+        <div class="fila fin"><button class="principal" id="f-bajar" type="button">Bajar PNG</button><button id="f-fondo" type="button">Ponerle fondo</button><button id="f-todas" type="button">Bajar todas</button></div>
       </div>
       <p class="nota">Tus fotos no salen de este equipo. La primera vez cargo mis herramientas y tardo un poco más.</p>`;
     const $ = (s) => raiz.querySelector(s), lona = $('.visor canvas'), aviso = $('.visor p');
     const pieza = () => piezas[actual];
-    const nombre = (p) => p.archivo.name.replace(/\.[^.]+$/, '') + (op.modo === 'recorte' ? '-sin-fondo' : `-producto-${op.fondo}`) + '.png';
+    const nombre = (p) => p.archivo.name.replace(/\.[^.]+$/, '') + '-sin-fondo.png';
     function pintar() {
       const p = pieza(); $('#f-trabajo').classList.toggle('oculto', !piezas.length); if (!p) return;
-      raiz.querySelectorAll('[data-modo]').forEach((b) => b.setAttribute('aria-pressed', b.dataset.modo === (op.modo === 'recorte' ? 'recorte' : op.fondo)));
       raiz.querySelectorAll('[data-pincel]').forEach((b) => b.setAttribute('aria-pressed', b.dataset.pincel === pincel));
-      $('#f-sombra').classList.toggle('oculto', op.modo === 'recorte' || op.fondo === 'negro'); $('#f-pincel').classList.toggle('oculto', op.modo !== 'recorte' || !p.datos);
+      $('#f-pincel').classList.toggle('oculto', !p.datos); $('#f-fondo').disabled = !p.datos;
       $('#f-todas').classList.toggle('oculto', piezas.filter((x) => x.datos).length < 2); $('#f-bajar').disabled = !p.datos;
       $('.tira').innerHTML = piezas.length > 1 ? piezas.map((x, i) => `<button type="button" data-i="${i}" aria-pressed="${i === actual}" aria-label="${h(x.archivo.name)}"><img src="${x.mini}" alt=""></button>`).join('') : '';
-      aviso.textContent = p.error ?? (p.datos ? '' : 'Pixel está recortando…'); lona.classList.toggle('cuadros', op.modo === 'recorte'); lona.classList.toggle('pinta', !!pincel && op.modo === 'recorte');
-      if (p.datos) { vista = componer(p.datos, op); lona.width = vista.width; lona.height = vista.height; lona.getContext('2d').drawImage(vista, 0, 0); } else { lona.width = 4; lona.height = 3; }
+      aviso.textContent = p.error ?? (p.datos ? '' : 'Pixel está recortando…'); lona.classList.add('cuadros'); lona.classList.toggle('pinta', !!pincel);
+      if (p.datos) { vista = silueta(p.datos); lona.width = vista.width; lona.height = vista.height; lona.getContext('2d').drawImage(vista, 0, 0); } else { lona.width = 4; lona.height = 3; }
     }
     async function recibir(lista) {
       const nuevas = [...lista].filter((a) => a.type.startsWith('image/')).slice(0, 20).map((archivo) => ({ archivo, mini: URL.createObjectURL(archivo) }));
@@ -101,20 +90,19 @@ export default {
     const pegar = (e) => { if (e.clipboardData?.files.length) recibir(e.clipboardData.files); }; document.addEventListener('paste', pegar);
     raiz.onclick = (e) => {
       const b = e.target.closest('button'); if (!b) return;
-      if (b.dataset.modo) { op = { ...op, modo: b.dataset.modo === 'recorte' ? 'recorte' : 'producto', fondo: b.dataset.modo === 'negro' ? 'negro' : 'blanco' }; pincel = null; pintar(); }
       if (b.dataset.pincel) { pincel = pincel === b.dataset.pincel ? null : b.dataset.pincel; pintar(); }
       if (b.dataset.i) { actual = +b.dataset.i; pintar(); }
     };
-    $('#f-sombra input').onchange = (e) => { op.sombra = e.target.checked; pintar(); };
-    $('#f-bajar').onclick = async () => { const p = pieza(), b = await aPng(componer(p.datos, op)); entregar(nombre(p), b); bajar(nombre(p), b); robot.entregar(); robot.decir('Aquí tienes. También quedó en el buzón.'); };
-    $('#f-todas').onclick = async () => { for (const p of piezas.filter((x) => x.datos)) { const b = await aPng(componer(p.datos, op)); entregar(nombre(p), b); bajar(nombre(p), b); await new Promise((r) => setTimeout(r, 350)); } robot.entregar(); robot.decir('Van todas. Revisa también el buzón.'); };
+    $('#f-fondo').onclick = () => { const p = pieza(); mesa.recorte = silueta(p.datos); mesa.nombre = p.archivo.name.replace(/\.[^.]+$/, ''); robot.pasar('telon'); };
+    $('#f-bajar').onclick = async () => { const p = pieza(), b = await aPng(silueta(p.datos)); entregar(nombre(p), b); bajar(nombre(p), b); robot.entregar(); robot.decir('Aquí tienes. También quedó en el buzón.'); };
+    $('#f-todas').onclick = async () => { for (const p of piezas.filter((x) => x.datos)) { const b = await aPng(silueta(p.datos)); entregar(nombre(p), b); bajar(nombre(p), b); await new Promise((r) => setTimeout(r, 350)); } robot.entregar(); robot.decir('Van todas. Revisa también el buzón.'); };
     // Pincel sobre la máscara
     let ultimo = null;
     const trazo = (e) => {
-      const p = pieza(); if (!pincel || op.modo !== 'recorte' || !p?.datos) return; const r = lona.getBoundingClientRect(), k = lona.width / r.width, x = (e.clientX - r.left) * k, y = (e.clientY - r.top) * k, c = p.datos.mascara.getContext('2d');
+      const p = pieza(); if (!pincel || !p?.datos) return; const r = lona.getBoundingClientRect(), k = lona.width / r.width, x = (e.clientX - r.left) * k, y = (e.clientY - r.top) * k, c = p.datos.mascara.getContext('2d');
       c.save(); c.globalCompositeOperation = pincel === 'borrar' ? 'destination-out' : 'source-over'; c.lineCap = 'round'; c.lineWidth = $('#f-pincel input').value * k; c.beginPath(); c.moveTo(ultimo?.x ?? x, ultimo?.y ?? y); c.lineTo(x + 0.01, y); c.stroke(); c.restore(); ultimo = { x, y }; pintarRapido(p);
     };
-    const pintarRapido = (p) => { vista = componer(p.datos, op); const c = lona.getContext('2d'); c.clearRect(0, 0, lona.width, lona.height); c.drawImage(vista, 0, 0); };
+    const pintarRapido = (p) => { vista = silueta(p.datos); const c = lona.getContext('2d'); c.clearRect(0, 0, lona.width, lona.height); c.drawImage(vista, 0, 0); };
     lona.onpointerdown = (e) => { if (!pincel) return; lona.setPointerCapture(e.pointerId); ultimo = null; trazo(e); }; lona.onpointermove = (e) => { if (e.buttons) trazo(e); }; lona.onpointerup = () => { ultimo = null; };
     return { soltar: recibir, cerrar: () => { document.removeEventListener('paste', pegar); piezas.forEach((p) => URL.revokeObjectURL(p.mini)); } };
   },

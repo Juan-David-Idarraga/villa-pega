@@ -4,7 +4,7 @@ import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.j
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
 
 const cache = new Map(), guarda = (k, f) => { if (!cache.has(k)) cache.set(k, f()); return cache.get(k); };
-export const caja = (w, h, d, r = 0.08) => guarda(`c${w},${h},${d},${r}`, () => new RoundedBoxGeometry(w, h, d, 3, Math.min(r, w / 2.01, h / 2.01, d / 2.01)));
+export const caja = (w, h, d, r = 0.08) => guarda(`c${w},${h},${d},${r}`, () => new RoundedBoxGeometry(w, h, d, Math.max(w, h, d) < 0.7 ? 1 : 2, Math.min(r, w / 2.01, h / 2.01, d / 2.01)));
 export const cil = (a, b, h, s = 20) => guarda(`l${a},${b},${h},${s}`, () => new THREE.CylinderGeometry(a, b, h, s));
 export const esf = (r, s = 18) => guarda(`e${r},${s}`, () => new THREE.SphereGeometry(r, s, Math.ceil(s * 0.7)));
 export const cono = (r, h, s = 16) => guarda(`o${r},${h},${s}`, () => new THREE.ConeGeometry(r, h, s));

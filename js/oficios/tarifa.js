@@ -20,7 +20,7 @@ const INICIO = { proyecto: '', sueldo: 900000, costos: 80000, horasMes: 100, hor
 
 export default {
   abrir(raiz, robot) {
-    const o = { ...INICIO, ...leer().tarifa, anio: new Date().getFullYear() }, sel = (n, ops) => `<select name="${n}">${ops.map(([v, t]) => `<option value="${v}" ${String(o[n]) === String(v) ? 'selected' : ''}>${t}</option>`).join('')}</select>`, din = (n) => `<input name="${n}" data-dinero inputmode="numeric" value="${o[n].toLocaleString('es-CL')}">`;
+    const o = { ...INICIO, usd: leer().dolar, ...leer().tarifa, anio: new Date().getFullYear() }, sel = (n, ops) => `<select name="${n}">${ops.map(([v, t]) => `<option value="${v}" ${String(o[n]) === String(v) ? 'selected' : ''}>${t}</option>`).join('')}</select>`, din = (n) => `<input name="${n}" data-dinero inputmode="numeric" value="${o[n].toLocaleString('es-CL')}">`;
     raiz.innerHTML = `<form>
       <section><h3>Tu mes</h3><div class="dos">
         <label class="campo">Quiero ganar líquido${din('sueldo')}</label><label class="campo">Gastos de trabajo${din('costos')}</label>
@@ -28,13 +28,13 @@ export default {
         <label class="marca"><input name="boleta" type="checkbox" ${o.boleta ? 'checked' : ''}> Emito boleta de honorarios</label></div></section>
       <section><h3>El proyecto</h3>
         <label class="campo">Nombre<input name="proyecto" value="${h(o.proyecto)}" placeholder="Sitio web para…" maxlength="60"></label><div class="dos">
-        <label class="campo">Horas estimadas<input name="horas" type="number" min="1" max="3000" value="${o.horas}"></label>
+        <label class="campo" id="p-h">Horas estimadas<input name="horas" type="number" min="1" max="3000" value="${o.horas}"></label>
         <label class="campo">Dificultad${sel('dificultad', [[1, 'Ya lo he hecho'], [1.15, 'Tiene algo nuevo'], [1.35, 'Es un desafío']])}</label>
         <label class="campo">¿Qué tan claro está?${sel('duda', [[0.1, 'Muy claro'], [0.2, 'Más o menos'], [0.4, 'Hay muchas dudas']])}</label>
         <label class="campo">Plazo${sel('urgencia', [[1, 'Normal'], [1.2, 'Apurado'], [1.4, 'Para ayer']])}</label>
         <label class="campo">Dónde lo vendo${sel('plataforma', Object.entries(PLATAFORMAS))}</label>
         <label class="campo" id="p-usd">Dólar a usar${din('usd')}</label></div></section></form>
-      <div id="p-res" aria-live="polite"></div>`;
+      <button type="button" id="p-migas">No sé cuántas horas son</button><div id="p-res" aria-live="polite"></div>`; raiz.querySelector('#p-migas').onclick = () => robot.pasar('migas');
     const f = raiz.querySelector('form'), res = raiz.querySelector('#p-res'); dinero(raiz); let r;
     const texto = () => { const mitad = pesos(r.justo / 2); return `Hola, gracias por contarme sobre ${o.proyecto || 'tu proyecto'}.\n\nEl valor es de ${pesos(r.justo)} e incluye ${o.horas} horas estimadas de trabajo, con dos rondas de ajustes.\n\nForma de pago: ${mitad} para comenzar y ${mitad} al entregar.\n\nLos cambios fuera de lo acordado se cotizan aparte, a ${pesos(red(r.hora))} por hora.\n\n¿Te parece si conversamos los detalles?`; };
     function pintar() {

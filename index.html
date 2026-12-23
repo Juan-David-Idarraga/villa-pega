@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Villa Pega</title>
-<meta name="description" content="Un pueblo-oficina en 3D donde seis robots hacen tareas reales: recortan fotos, leen documentos, ordenan finanzas, cotizan y cuidan proyectos.">
+<meta name="description" content="Un pueblo-oficina en 3D donde catorce robots hacen tareas reales: imágenes, cotizaciones, currículum, entrevistas en inglés y finanzas.">
 <meta name="theme-color" content="#a9e0e4">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect x='4' y='8' width='24' height='18' rx='7' fill='%23f27d68'/><circle cx='12' cy='17' r='2.6' fill='%23fff'/><circle cx='20' cy='17' r='2.6' fill='%23fff'/><path d='M16 8V4' stroke='%234a3b32' stroke-width='2.5' stroke-linecap='round'/></svg>">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -20,16 +20,22 @@
   <p id="estado"></p>
 </header>
 <nav id="botones" aria-label="Pueblo">
-  <button type="button" id="b-mapa" class="oculto">Ver todo</button>
-  <button type="button" id="b-hora" aria-label="Cambiar la hora del día">Hora real</button>
+  <button type="button" id="b-mapa">Mapa</button>
+  <button type="button" id="b-hora">Hora real</button>
   <button type="button" id="b-radio" aria-pressed="false">Radio</button>
 </nav>
-<nav id="equipo" aria-label="Robots"></nav>
+<div id="palanca" aria-hidden="true"><i></i></div>
+<button type="button" id="accion" hidden></button>
+<div id="barra">
+  <div id="equipo" hidden></div>
+  <nav id="barrios" aria-label="Barrios"></nav>
+</div>
 <aside id="panel" aria-labelledby="p-nombre" tabindex="-1" hidden>
   <div id="p-cab"><img id="p-cara" alt="" width="84" height="84"><div><h2 id="p-nombre"></h2><p id="p-oficio"></p></div><button type="button" id="p-cerrar" aria-label="Cerrar">×</button></div>
   <p id="p-voz" aria-live="polite"></p>
   <div id="p-cuerpo"></div>
 </aside>
+<div id="bienvenida" hidden></div>
 <div id="carga"><b>Villa Pega</b><span>Abriendo las oficinas…</span></div>
 <script type="module" src="js/app.js"></script>
 </body>
