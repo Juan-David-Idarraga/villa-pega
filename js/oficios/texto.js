@@ -5,7 +5,7 @@ const url = (r) => new URL('../../' + r, import.meta.url).href;
 async function preparar() {
   motor ??= (async () => {
     const T = (await import('../../vendor/tesseract.esm.min.js')).default;
-    return T.createWorker('spa', 1, { workerPath: url('vendor/worker.min.js'), workerBlobURL: false, corePath: url('vendor'), langPath: url('modelos'), logger: (m) => m.status === 'recognizing text' && avance(m.progress) });
+    return T.createWorker('spa', 1, { workerPath: url('js/lector.worker.js'), workerBlobURL: false, corePath: url('vendor'), langPath: url('modelos'), logger: (m) => m.status === 'recognizing text' && avance(m.progress) });
   })();
   try { return await motor; } catch (e) { motor = undefined; throw e; }
 }
